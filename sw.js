@@ -1,5 +1,0 @@
-const CACHE='tasnoul-pwa-v19';
-const FILES=['./','./index.html','./style.css','./theme.css','./app.js','./sync.js','./ui.js','./report.js','./msg.js','./import.js','./assets/read-excel-file.min.js','./assets/template-students.xlsx','./assets/template-payments.xlsx','./assets/logo.png','./assets/icon-192.png','./assets/icon-512.png','./assets/fonts/tajawal-arabic-400-normal.woff2','./assets/fonts/tajawal-arabic-500-normal.woff2','./assets/fonts/tajawal-arabic-700-normal.woff2','./manifest.webmanifest'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(h=>h||caches.match('./index.html'))))});
